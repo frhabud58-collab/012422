@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lirat | لوحة التحكم الذكية</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">💰</span>
+                <h1>Lirat Admin</h1>
+            </div>
+            <nav>
+                <a href="#" class="nav-item active">
+                    <i data-lucide="users"></i>
+                    <span>إدارة المستخدمين</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="activity"></i>
+                    <span>النشاطات</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="settings"></i>
+                    <span>الإعدادات</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="connection-status" id="db-status">
+                    <span class="pulse red"></span>
+                    <span>غير متصل بـ Firebase</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <div class="header-info">
+                    <h2>إدارة المستخدمين</h2>
+                    <p id="user-count">تحميل البيانات...</p>
+                </div>
+                <div class="header-actions">
+                    <div class="search-bar">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="user-search" placeholder="ابحث عن مستخدم (اسم أو ID)...">
+                    </div>
+                </div>
+            </header>
+
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon purple"><i data-lucide="users-2"></i></div>
+                    <div class="stat-inner">
+                        <h3 id="total-users">0</h3>
+                        <p>إجمالي المستخدمين</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green"><i data-lucide="banknote"></i></div>
+                    <div class="stat-inner">
+                        <h3 id="total-balance">0.00</h3>
+                        <p>إجمالي الأرصدة (ليرة)</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon blue"><i data-lucide="zap"></i></div>
+                    <div class="stat-inner">
+                        <h3 id="active-now">0</h3>
+                        <p>نشط الآن</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="table-container">
+                <table class="user-table">
+                    <thead>
+                        <tr>
+                            <th>المستخدم</th>
+                            <th>المعرف (UID)</th>
+                            <th>الرصيد الحالي</th>
+                            <th>الحالة</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="user-table-body">
+                        <!-- Users will be injected here -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Adding/Editing Balance -->
+    <div id="balance-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>تعديل رصيد المستخدم</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p id="target-user-name">اسم المستخدم</p>
+                <div class="input-group">
+                    <label>المبلغ المراد إضافته/خصمه</label>
+                    <input type="number" id="balance-amount" placeholder="مثلاً: 500 أو -200">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" id="save-balance">حفظ التغييرات</button>
+                    <button class="btn btn-secondary close-btn">إلغاء</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
